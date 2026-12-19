@@ -14,25 +14,28 @@ const routePath = Astro.url.pathname.startsWith(base)
   : Astro.url.pathname.replace(/^\/+/, "");
 const canonicalUrl = new URL(`${base}${routePath}`, "https://lordkeremello45.github.io").href;
 const siteUrl = new URL(base, "https://lordkeremello45.github.io").href;
+const teamRepo = "https://github.com/lordkeremello45/HWcontrol-Team.github.io";
+const productRepo = "https://github.com/lordkeremello45/HWcontrol2.0";
+const reddit = "https://www.reddit.com/r/HWcontrol2_0Community/";
 const nav = [
   ["Home", home, ""],
-  ["Product", `${base}product/`, "product"],
+  ["About", `${base}about/`, "about"],
+  ["Projects", `${base}projects/`, "projects"],
   ["Guides", `${base}guides/hardware-monitoring-safety/`, "guides"],
   ["Contribute", `${base}contribute/`, "contribute"],
-  ["Source", "https://github.com/lordkeremello45/HWcontrol2.0", "source"],
-  ["Support", "mailto:hwcontrolteam@outlook.com", "support"]
+  ["Source", teamRepo, "source"]
 ];
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "HWcontrol Team",
   url: siteUrl,
-  description: "Official website for HWcontrol2.0, an open-source cross-platform hardware monitoring and diagnostics application.",
+  description: "The independent open-source engineering team behind HWcontrol projects.",
   publisher: {
     "@type": "Organization",
     name: "HWcontrol Team",
     url: siteUrl,
-    sameAs: ["https://github.com/lordkeremello45/HWcontrol2.0"]
+    sameAs: [teamRepo, productRepo, reddit]
   }
 };
 ---
@@ -78,14 +81,15 @@ const structuredData = {
     <footer class="site-footer">
       <div>
         <strong>HWcontrol Team</strong>
-        <p>Security-first · Local-first · Open source</p>
-        <p>Website source licensed under <a href="https://github.com/lordkeremello45/HWcontrol-Team.github.io/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GNU AGPL-3.0-only</a>. <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener noreferrer">License terms ↗</a></p>
+        <p>Independent · Open source · Evidence-led engineering</p>
+        <p><a href={teamRepo}>Team source</a> · <a href={productRepo}>Desktop source</a> · <a href={reddit}>Reddit community</a> · <a href="mailto:hwcontrolteam@outlook.com">Email support</a></p>
+        <p>Website source licensed under <a href={`${teamRepo}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer">GNU AGPL-3.0-only</a>. <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener noreferrer">License terms ↗</a></p>
       </div>
       <nav aria-label="Footer navigation">
-        <a href={`${base}product/`}>Product</a>
+        <a href={`${base}projects/`}>Projects</a>
         <a href={`${base}privacy/`}>Privacy</a>
         <a href={`${base}security/`}>Security</a>
-        <a href="https://github.com/lordkeremello45/HWcontrol2.0">Source code</a>
+        <a href="mailto:hwcontrolteam@outlook.com">Contact</a>
       </nav>
     </footer>
   </body>
