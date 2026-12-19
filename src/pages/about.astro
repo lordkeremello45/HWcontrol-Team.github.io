@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const teamRepo = "https://github.com/lordkeremello45/HWcontrol-Team.github.io";
+---
+<BaseLayout title="About HWcontrol Team | Independent Open-Source Engineering" description="Learn about HWcontrol Team's mission, engineering principles, public repositories and community channels." active="about">
+  <header class="page-header"><span class="eyebrow">About the team</span><h1>Independent engineering, developed in the open.</h1><p class="lead">HWcontrol Team is an independent open-source engineering initiative. The team builds and maintains software projects with an emphasis on practical utility, transparent development and responsible technical claims.</p></header>
+  <div class="prose">
+    <h2>What we work on</h2>
+    <p>Our current public work centers on HWcontrol2.0, a desktop hardware-monitoring and control application, and HWcontrol2.0 Mobile, an Android companion project that is still at its foundation stage.</p>
+    <h2>Engineering principles</h2>
+    <ul>
+      <li><strong>Evidence over claims:</strong> distinguish implemented code, automated validation, packaged artifacts and physical-device testing.</li>
+      <li><strong>Security boundaries:</strong> document trust assumptions, permissions, data handling and limitations.</li>
+      <li><strong>Cross-platform honesty:</strong> Windows, Linux and macOS have different APIs and support levels.</li>
+      <li><strong>Open development:</strong> publish source, useful documentation and reproducible issue reports.</li>
+      <li><strong>Respect for users:</strong> avoid unnecessary data collection, fabricated endorsements and misleading compatibility claims.</li>
+    </ul>
+    <h2>What this team is not claiming</h2>
+    <p>We do not claim that every project feature is complete, that every hardware model is supported, or that a successful source build proves production readiness. Current project pages identify beta and foundation-stage limitations explicitly.</p>
+    <h2>Public presence</h2>
+    <ul>
+      <li><a href={teamRepo}>HWcontrol Team website source</a></li>
+      <li><a href="https://github.com/lordkeremello45/HWcontrol2.0">HWcontrol2.0 desktop repository</a></li>
+      <li><a href="https://github.com/lordkeremello45/HWcontrol2.0-Mobile">HWcontrol2.0 Mobile repository</a></li>
+      <li><a href="https://www.reddit.com/r/HWcontrol2_0Community/">Reddit community</a></li>
+      <li><a href="mailto:hwcontrolteam@outlook.com">hwcontrolteam@outlook.com</a></li>
+    </ul>
+  </div>
+</BaseLayout>
