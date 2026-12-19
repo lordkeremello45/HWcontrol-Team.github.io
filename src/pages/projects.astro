@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+const desktopRepo = "https://github.com/lordkeremello45/HWcontrol2.0";
+const mobileRepo = "https://github.com/lordkeremello45/HWcontrol2.0-Mobile";
+---
+<BaseLayout title="Projects | HWcontrol Team" description="Explore HWcontrol Team projects: HWcontrol2.0 desktop beta and the early-stage read-only Android companion." active="projects">
+  <header class="page-header"><span class="eyebrow">Project directory</span><h1>Two projects. Different maturity levels.</h1><p class="lead">Each project has its own repository, scope and release status. The desktop product is in beta; the Android companion remains a foundation scaffold.</p></header>
+  <section class="grid">
+    <article class="card">
+      <span class="pill">Desktop · Beta</span>
+      <h2>HWcontrol2.0</h2>
+      <p>Cross-platform PC hardware monitoring, diagnostics and capability-gated control through a Flutter/Dart desktop UI and authenticated local Go bridge.</p>
+      <h3>Current implementation boundaries</h3>
+      <ul class="compact-list"><li>Telemetry depends on OS, drivers and exposed sensors.</li><li>Linux fan writes are limited to detected, validated PWM channels.</li><li>Windows and macOS fan writes are unavailable.</li><li>Game Mode provides allow-listed process detection and local profile assignment; it does not tune clocks or voltage.</li><li>Battery panel is read-only and physical validation is pending.</li></ul>
+      <div class="actions"><a class="button primary" href={desktopRepo}>Desktop source ↗</a><a class="button" href={desktopRepo + "/releases"}>Beta releases</a><a class="button" href={`${base}product/`}>Product details</a></div>
+    </article>
+    <article class="card">
+      <span class="pill">Android · Foundation scaffold</span>
+      <h2>HWcontrol2.0 Mobile</h2>
+      <p>An Android companion intended for read-only viewing of telemetry exposed by the desktop bridge. It must not issue hardware-control commands.</p>
+      <h3>Not implemented yet</h3>
+      <ul class="compact-list"><li>Desktop/mobile pairing.</li><li>Authenticated transport and connection lifecycle.</li><li>Live telemetry and monitoring screens.</li><li>Android release packaging and automation.</li></ul>
+      <div class="notice"><p>The repository is currently establishing its Flutter/Android foundation. No live desktop connection or monitoring capability is claimed.</p></div>
+      <div class="actions"><a class="button primary" href={mobileRepo}>Mobile source ↗</a></div>
+    </article>
+  </section>
+  <section class="section prose"><h2>Why the distinction matters</h2><p>A separate project page does not imply feature parity. Desktop functionality, Android scaffolding and future integration are tracked independently so users can see what exists today and what remains work in progress.</p></section>
+</BaseLayout>

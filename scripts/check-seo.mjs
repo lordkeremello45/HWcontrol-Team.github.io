@@ -4,6 +4,8 @@ import path from "node:path";
 const dist = path.join(process.cwd(), "dist");
 const pages = [
   ["index.html", "WebSite"],
+  ["about/index.html", "WebSite"],
+  ["projects/index.html", "WebSite"],
   ["product/index.html", "SoftwareApplication"],
   ["getting-started/index.html", "WebSite"],
   ["guides/hardware-monitoring-safety/index.html", "WebSite"],
@@ -38,11 +40,8 @@ for (const [relative, requiredSchema] of pages) {
   const blocks = [...html.matchAll(/<script\s+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
   const schemas = [];
   for (const match of blocks) {
-    try {
-      schemas.push(JSON.parse(match[1]));
-    } catch {
-      fail(`${relative} contains invalid JSON-LD.`);
-    }
+    try { schemas.push(JSON.parse(match[1])); }
+    catch { fail(`${relative} contains invalid JSON-LD.`); }
   }
   if (!schemas.some((schema) => schema["@type"] === requiredSchema)) {
     fail(`${relative} is missing its expected ${requiredSchema} structured data.`);

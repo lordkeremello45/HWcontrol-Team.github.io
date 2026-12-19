@@ -7,6 +7,8 @@ const basePrefix = "/HWcontrol-Team.github.io/";
 const siteOrigin = "https://lordkeremello45.github.io";
 const requiredPages = [
   "index.html",
+  "about/index.html",
+  "projects/index.html",
   "product/index.html",
   "getting-started/index.html",
   "contribute/index.html",
@@ -55,7 +57,7 @@ if (fs.existsSync(robotsFile)) {
 if (fs.existsSync(sitemapFile)) {
   const xml = fs.readFileSync(sitemapFile, "utf8");
   const locations = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1].trim());
-  if (locations.length < requiredPages.length) fail(`sitemap.xml contains ${locations.length} URLs; expected at least ${requiredPages.length}.`);
+  if (locations.length !== requiredPages.length) fail(`sitemap.xml contains ${locations.length} URLs; expected exactly ${requiredPages.length}.`);
   for (const location of locations) {
     let url;
     try { url = new URL(location); }
@@ -70,11 +72,11 @@ if (fs.existsSync(sitemapFile)) {
   }
 }
 
-function resolveInternalHref(href, fromFile) {
+function resolveInternalHref(href) {
   if (!href || href.startsWith("#") || /^(mailto:|tel:|data:|javascript:)/i.test(href)) return null;
   let url;
   try { url = new URL(href, "https://site-check.invalid"); }
-  catch { fail(`Invalid href in ${path.relative(dist, fromFile)}: ${href}`); return null; }
+  catch { fail(`Invalid href: ${href}`); return null; }
   if (url.origin !== "https://site-check.invalid") return null;
   if (url.pathname === "/") return null;
   if (url.pathname === basePrefix.slice(0, -1)) url.pathname = basePrefix;
@@ -92,7 +94,7 @@ for (const relative of requiredPages) {
   if (!fs.existsSync(file)) continue;
   const html = fs.readFileSync(file, "utf8");
   for (const match of html.matchAll(/\bhref="([^"]+)"/g)) {
-    const target = resolveInternalHref(match[1], file);
+    const target = resolveInternalHref(match[1]);
     if (target && !fs.existsSync(target)) fail(`Broken internal link in ${relative}: ${match[1]}`);
   }
 }
